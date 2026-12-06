@@ -1,0 +1,9 @@
+# Release packages
+dist/
+*.zip
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 201,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||fonts.gstatic.com/s/roboto/",
+      "initiatorDomains": ["youtube.com"],
+      "resourceTypes": ["font"]
+    }
+  },
+  {
+    "id": 202,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||fonts.gstatic.com/s/youtubesans/",
+      "initiatorDomains": ["youtube.com"],
+      "resourceTypes": ["font"]
+    }
+  }
+]

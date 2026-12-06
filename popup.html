@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Turbo</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M13.5 2L5 13.5h6l-1.5 8.5L19 10.5h-6L13.5 2z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="title-row">
+            <h1>YouTube Turbo</h1>
+            <span class="version-pill">v5.1</span>
+          </div>
+          <div class="status-row">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusBadge" class="status-badge">Active • 9/12</span>
+          </div>
+        </div>
+      </div>
+      <label class="switch switch-master" title="Enable / Disable extension">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-bar" aria-label="Live Savings Statistics">
+      <div class="stat-card">
+        <span id="statRequests" class="stat-value">0</span>
+        <span class="stat-label">Blocked</span>
+      </div>
+      <div class="stat-card stat-card-accent">
+        <span id="statSaved" class="stat-value">0 KB</span>
+        <span class="stat-label">Data Saved</span>
+      </div>
+      <div class="stat-card">
+        <span id="statImages" class="stat-value">0</span>
+        <span class="stat-label">Images Opt.</span>
+      </div>
+    </section>
+
+    <nav class="tab-nav" role="tablist" aria-label="Views">
+      <button type="button" class="tab-btn active" data-tab="optimize" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round" />
+        </svg>
+        Optimize
+      </button>
+      <button type="button" class="tab-btn" data-tab="benchmark" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3v18h18M7 15l4-4 3 3 5-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Benchmark
+      </button>
+    </nav>
+
+    <!-- TAB 1: OPTIMIZE -->
+    <main id="tabOptimize" class="tab-panel active">
+      <div id="featuresList" class="content-scroll">
+        <section class="preset-section">
+          <div class="section-head">
+            <span class="section-title">Quick Presets</span>
+            <span id="presetStatus" class="preset-badge">Turbo</span>
+          </div>
+          <div class="preset-grid" role="radiogroup" aria-label="Performance Presets">
+            <button type="button" class="preset-card" data-preset="balanced">
+              <span class="preset-name">Balanced</span>
+              <span class="preset-desc">Native feel, zero telemetry</span>
+            </button>
+            <button type="button" class="preset-card" data-preset="turbo">
+              <span class="preset-name">Turbo</span>
+              <span class="preset-desc">Best speed &amp; quality balance</span>
+            </button>
+            <button type="button" class="preset-card" data-preset="ultra">
+              <span class="preset-name">Ultra Lite</span>
+              <span class="preset-desc">H.264, 30fps, system font</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="group-card">
+          <div class="group-title">Video Player Engine</div>
+
+          <div class="codec-block">
+            <div class="codec-top">
+              <span class="feature-title">Video Codec Mode</span>
+              <span class="chip">CPU / GPU</span>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Video Codec Mode">
+              <button type="button" class="seg-btn" data-codec="auto">Auto</button>
+              <button type="button" class="seg-btn" data-codec="no-av1">No AV1</button>
+              <button type="button" class="seg-btn" data-codec="h264">H.264 Only</button>
+            </div>
+            <span id="codecHint" class="feature-desc">Uses YouTube's default codec selection (including 4K/HDR).</span>
+          </div>
+
+          <label class="feature-row" for="disable60fps">
+            <div class="feature-info">
+              <span class="feature-title">Cap at 30fps (Disable 60fps)</span>
+              <span class="feature-desc">Cuts video CPU/GPU load ~40–50% and bandwidth ~30–40%.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="disable60fps" />
+              <span class="slider"></span>
+            </div>
+          </label>
+        </section>
+
+        <section class="group-card">
+          <div class="group-title">Background &amp; Data (KB) Savings</div>
+
+          <label class="feature-row" for="blockTelemetry">
+            <div class="feature-info">
+              <span class="feature-title">Block Telemetry &amp; Pings</span>
+              <span class="feature-desc">Stops log_event, QoE, and beacon noise (preserves watch history).</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="blockTelemetry" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="optimizeThumbnails">
+            <div class="feature-info">
+              <span class="feature-title">Thumbnail KB Optimizer</span>
+              <span class="feature-desc">Downsizes oversized sidebar thumbnails and enforces lazy/async decode.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="optimizeThumbnails" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="optimizeAvatars">
+            <div class="feature-info">
+              <span class="feature-title">Avatar KB Optimizer</span>
+              <span class="feature-desc">Resizes feed, comment, and sidebar avatars down to 32–48px.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="optimizeAvatars" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="useSystemFont">
+            <div class="feature-info">
+              <span class="feature-title">System Font Mode <span class="chip">KB</span></span>
+              <span class="feature-desc">Blocks Roboto/YouTube Sans downloads and uses native system UI font.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="useSystemFont" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="optimizeRendering">
+            <div class="feature-info">
+              <span class="feature-title">Smart Memory &amp; GPU Rendering</span>
+              <span class="feature-desc">Applies content-visibility &amp; containment to off-screen and hidden views.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="optimizeRendering" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="trimLongSessionMemory">
+            <div class="feature-info">
+              <span class="feature-title">Long-Session Memory Trimmer <span class="chip">RAM</span></span>
+              <span class="feature-desc">Safely prunes excess hidden SPA cards and far-below-fold comments.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="trimLongSessionMemory" />
+              <span class="slider"></span>
+            </div>
+          </label>
+        </section>
+
+        <section class="group-card">
+          <div class="group-title">UI &amp; Compositor Speedups</div>
+
+          <label class="feature-row" for="disableAmbientMode">
+            <div class="feature-info">
+              <span class="feature-title">Disable Ambient Mode</span>
+              <span class="feature-desc">Kills hidden 60fps canvas drawImage blitting and frees GPU textures.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="disableAmbientMode" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="disableHoverPreviews">
+            <div class="feature-info">
+              <span class="feature-title">Disable Hover Previews</span>
+              <span class="feature-desc">Blocks inline preview players, animated WebPs, and background fetches.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="disableHoverPreviews" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="disableAnimations">
+            <div class="feature-info">
+              <span class="feature-title">Disable Animations &amp; will-change</span>
+              <span class="feature-desc">Removes UI transitions, ripples, and ~200 wasted GPU VRAM layers.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="disableAnimations" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="disableBlurAndShadows">
+            <div class="feature-info">
+              <span class="feature-title">Disable Blur &amp; Heavy Shadows</span>
+              <span class="feature-desc">Eliminates expensive backdrop-filter blur during page scrolling.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="disableBlurAndShadows" />
+              <span class="slider"></span>
+            </div>
+          </label>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: ANALYZE & BENCHMARK -->
+    <section id="tabBenchmark" class="tab-panel">
+      <div class="content-scroll benchmark-scroll">
+        <div class="bench-actions">
+          <button id="analyzeBtn" class="btn-primary" type="button">Quick Scan</button>
+          <button id="deepAnalyzeBtn" class="btn-secondary" type="button">Deep Profile (3s)</button>
+        </div>
+
+        <div class="bench-toolbar">
+          <span id="baselineInfo" class="baseline-info">No baseline saved</span>
+          <div class="bench-toolbar-btns">
+            <button id="saveBaselineBtn" class="mini-btn" type="button" disabled>Save Baseline</button>
+            <button id="clearBaselineBtn" class="mini-btn hidden" type="button">Clear</button>
+            <button id="copyReportBtn" class="mini-btn" type="button" disabled>Copy JSON</button>
+          </div>
+        </div>
+
+        <div id="compareBox" class="compare-card hidden"></div>
+
+        <div id="diagContent" class="diag-body">
+          <div class="empty-state">
+            <p class="empty-title">Live Performance Benchmark</p>
+            <p class="empty-desc">
+              Run a scan with <strong>Turbo OFF</strong> and click <strong>Save Baseline</strong>, then turn Turbo ON and scan again to compare before &amp; after side by side.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-brand">Open Source • MIT</span>
+      <div class="footer-right">
+        <button id="clearStatsBtn" class="ghost-btn" type="button">Reset Stats</button>
+        <button id="resetBtn" class="ghost-btn" type="button">Defaults</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

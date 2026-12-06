@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Turbo",
+  "version": "5.1.0",
+  "description": "Make YouTube noticeably faster: block background telemetry, stop hidden 60fps ambient canvases, shrink thumbnails/avatars, optimize GPU layers & codecs.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.ytimg.com/*",
+    "*://play.google.com/*",
+    "*://fonts.gstatic.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Turbo",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "telemetry_rules",
+        "enabled": true,
+        "path": "rules_telemetry.json"
+      },
+      {
+        "id": "preview_media_rules",
+        "enabled": true,
+        "path": "rules_previews.json"
+      },
+      {
+        "id": "font_rules",
+        "enabled": false,
+        "path": "rules_fonts.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "page-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

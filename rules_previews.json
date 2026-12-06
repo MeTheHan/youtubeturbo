@@ -1,0 +1,12 @@
+[
+  {
+    "id": 101,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||ytimg.com/an_webp/",
+      "initiatorDomains": ["youtube.com"],
+      "resourceTypes": ["image", "xmlhttprequest", "other"]
+    }
+  }
+]

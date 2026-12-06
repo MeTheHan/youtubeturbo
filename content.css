@@ -1,0 +1,136 @@
+/* YouTube Turbo v2.0 — Zero-overhead CSS optimization engine */
+
+/* =========================================================
+   1. Ambient Mode (Sinematik Işıklandırma) Kapatma
+   ========================================================= */
+html.yt-turbo-enabled.yt-turbo-no-ambient #cinematics,
+html.yt-turbo-enabled.yt-turbo-no-ambient #cinematics-container,
+html.yt-turbo-enabled.yt-turbo-no-ambient ytd-watch-flexy #cinematics,
+html.yt-turbo-enabled.yt-turbo-no-ambient .ytp-ambient-light,
+html.yt-turbo-enabled.yt-turbo-no-ambient #cinematics-full-bleed-container {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* =========================================================
+   2. Fareyle Üzerine Gelince Oynayan Önizlemeleri Kapatma
+   ========================================================= */
+html.yt-turbo-enabled.yt-turbo-no-previews ytd-video-preview,
+html.yt-turbo-enabled.yt-turbo-no-previews #video-preview,
+html.yt-turbo-enabled.yt-turbo-no-previews #video-preview-container,
+html.yt-turbo-enabled.yt-turbo-no-previews #inline-preview-player,
+html.yt-turbo-enabled.yt-turbo-no-previews ytd-moving-thumbnail-renderer,
+html.yt-turbo-enabled.yt-turbo-no-previews #mouseover-overlay,
+html.yt-turbo-enabled.yt-turbo-no-previews #hover-overlays {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* =========================================================
+   3. Gereksiz Animasyonları, Geçişleri ve Ripple Efektlerini Kapatma
+   ========================================================= */
+html.yt-turbo-enabled.yt-turbo-no-animations {
+  scroll-behavior: auto !important;
+}
+
+html.yt-turbo-enabled.yt-turbo-no-animations *:not(.ytp-spinner-rotator):not(.ytp-spinner-left):not(.ytp-spinner-right):not(.ytp-spinner-circle),
+html.yt-turbo-enabled.yt-turbo-no-animations *::before,
+html.yt-turbo-enabled.yt-turbo-no-animations *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+
+html.yt-turbo-enabled.yt-turbo-no-animations tp-yt-paper-ripple,
+html.yt-turbo-enabled.yt-turbo-no-animations yt-touch-feedback-shape,
+html.yt-turbo-enabled.yt-turbo-no-animations .yt-spec-touch-feedback-shape__fill,
+html.yt-turbo-enabled.yt-turbo-no-animations .yt-spec-touch-feedback-shape__stroke {
+  display: none !important;
+}
+
+/* =========================================================
+   4. Ağır Bulanıklık (Blur) ve Gölge Efektlerini Kapatma
+   ========================================================= */
+html.yt-turbo-enabled.yt-turbo-no-blur *,
+html.yt-turbo-enabled.yt-turbo-no-blur *::before,
+html.yt-turbo-enabled.yt-turbo-no-blur *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Collapse ~200 unnecessary will-change VRAM compositor layers outside the video element */
+html.yt-turbo-enabled.yt-turbo-no-animations *:not(video):not(.html5-main-video):not(.ytp-progress-bar) {
+  will-change: auto !important;
+}
+
+html.yt-turbo-enabled.yt-turbo-no-blur ytd-masthead,
+html.yt-turbo-enabled.yt-turbo-no-blur #masthead-container,
+html.yt-turbo-enabled.yt-turbo-no-blur #background.ytd-masthead {
+  background-color: var(--yt-spec-base-background, #0f0f0f) !important;
+  box-shadow: none !important;
+}
+
+html.yt-turbo-enabled.yt-turbo-no-blur ytd-miniplayer,
+html.yt-turbo-enabled.yt-turbo-no-blur tp-yt-paper-dialog,
+html.yt-turbo-enabled.yt-turbo-no-blur ytd-multi-page-menu-renderer,
+html.yt-turbo-enabled.yt-turbo-no-blur tp-yt-iron-dropdown {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* =========================================================
+   5. Akıllı Bellek, GPU Katmanı ve Çizim Optimizasyonu
+   ========================================================= */
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-rich-item-renderer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+  contain: layout style;
+}
+
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-video-renderer,
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-compact-video-renderer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 110px;
+  contain: layout style;
+}
+
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-grid-video-renderer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+  contain: layout style;
+}
+
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-comment-thread-renderer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+  contain: layout style;
+}
+
+/* Release paint & GPU layers for hidden SPA pages (e.g., Home while on Watch) */
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-browse[hidden],
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-search[hidden],
+html.yt-turbo-enabled.yt-turbo-content-vis ytd-watch-flexy[hidden] {
+  content-visibility: hidden !important;
+}
+
+/* =========================================================
+   6. Sistem Yazı Tipi Modu (Web Font Yükünü Sıfırla)
+   ========================================================= */
+html.yt-turbo-enabled.yt-turbo-system-font,
+html.yt-turbo-enabled.yt-turbo-system-font body,
+html.yt-turbo-enabled.yt-turbo-system-font ytd-app,
+html.yt-turbo-enabled.yt-turbo-system-font input,
+html.yt-turbo-enabled.yt-turbo-system-font button,
+html.yt-turbo-enabled.yt-turbo-system-font textarea,
+html.yt-turbo-enabled.yt-turbo-system-font yt-formatted-string,
+html.yt-turbo-enabled.yt-turbo-system-font .yt-core-attributed-string,
+html.yt-turbo-enabled.yt-turbo-system-font h1,
+html.yt-turbo-enabled.yt-turbo-system-font h2,
+html.yt-turbo-enabled.yt-turbo-system-font h3 {
+  --ytd-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+}
+
