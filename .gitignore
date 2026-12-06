@@ -1,6 +1,7 @@
-# Release packages
+# Release packages & Chrome generated DNR cache
 dist/
 *.zip
+_metadata/
 
 # OS & Editor
 .DS_Store
