@@ -36,13 +36,20 @@ html.yt-turbo-enabled.yt-turbo-no-animations {
   scroll-behavior: auto !important;
 }
 
-html.yt-turbo-enabled.yt-turbo-no-animations *:not(.ytp-spinner-rotator):not(.ytp-spinner-left):not(.ytp-spinner-right):not(.ytp-spinner-circle),
+html.yt-turbo-enabled.yt-turbo-no-animations *:not(.ytp-spinner-rotator):not(.ytp-spinner-left):not(.ytp-spinner-right):not(.ytp-spinner-circle):not(ytd-shorts):not(ytd-reel-video-renderer),
 html.yt-turbo-enabled.yt-turbo-no-animations *::before,
 html.yt-turbo-enabled.yt-turbo-no-animations *::after {
-  transition-duration: 0s !important;
+  transition-duration: 0.001ms !important;
   transition-delay: 0s !important;
-  animation-duration: 0s !important;
+  animation-duration: 0.001ms !important;
   animation-delay: 0s !important;
+}
+
+/* Keep YouTube Shorts swipe & player controls completely intact */
+html.yt-turbo-enabled.yt-turbo-no-animations ytd-shorts *,
+html.yt-turbo-enabled.yt-turbo-no-animations #shorts-container * {
+  transition-duration: revert !important;
+  animation-duration: revert !important;
 }
 
 html.yt-turbo-enabled.yt-turbo-no-animations tp-yt-paper-ripple,
@@ -62,8 +69,8 @@ html.yt-turbo-enabled.yt-turbo-no-blur *::after {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Collapse ~200 unnecessary will-change VRAM compositor layers outside the video element */
-html.yt-turbo-enabled.yt-turbo-no-animations *:not(video):not(.html5-main-video):not(.ytp-progress-bar) {
+/* Collapse ~200 unnecessary will-change VRAM compositor layers outside video & Shorts */
+html.yt-turbo-enabled.yt-turbo-no-animations *:not(video):not(.html5-main-video):not(.ytp-progress-bar):not(ytd-shorts):not(ytd-reel-video-renderer) {
   will-change: auto !important;
 }
 

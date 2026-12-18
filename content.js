@@ -126,7 +126,12 @@
       target.closest('#video-preview') ||
       target.closest('#inline-preview-player');
 
-    if (isPreviewVideo && !target.closest('#movie_player')) {
+    if (
+      isPreviewVideo &&
+      !target.closest('#movie_player') &&
+      !target.closest('#shorts-player') &&
+      !target.closest('ytd-shorts')
+    ) {
       try {
         target.pause();
         target.muted = true;

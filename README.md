@@ -1,130 +1,252 @@
 <div align="center">
 
-<img src="icons/icon128.png" alt="YouTube Turbo Logo" width="84" height="84" />
+<a href="https://github.com/MeTheHan/youtubeturbo">
+  <img src="./assets/header.svg" alt="YouTube Turbo — Zero-Dependency Manifest V3 Performance Extension" width="100%" />
+</a>
 
-# ⚡ YouTube Turbo
+<br />
+<br />
 
-**Make YouTube noticeably faster, lighter, and cleaner — without breaking a single core feature.**
+<a href="https://github.com/MeTheHan/youtubeturbo/stargazers">
+  <img src="https://img.shields.io/github/stars/MeTheHan/youtubeturbo?style=for-the-badge&logo=github&color=ff2a2a&labelColor=151519" alt="GitHub Stars" />
+</a>
+<a href="https://github.com/MeTheHan/youtubeturbo/network/members">
+  <img src="https://img.shields.io/github/forks/MeTheHan/youtubeturbo?style=for-the-badge&logo=git&color=3b82f6&labelColor=151519" alt="GitHub Forks" />
+</a>
+<a href="./LICENSE">
+  <img src="https://img.shields.io/github/license/MeTheHan/youtubeturbo?style=for-the-badge&color=22c55e&labelColor=151519" alt="MIT License" />
+</a>
+<a href="./manifest.json">
+  <img src="https://img.shields.io/badge/Manifest-V3-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=151519" alt="Manifest V3" />
+</a>
+<a href="#architecture">
+  <img src="https://img.shields.io/badge/Dependencies-0%20%E2%80%A2%20~35%20KB-8b5cf6?style=for-the-badge&labelColor=151519" alt="Zero Dependencies ~35 KB" />
+</a>
 
-A zero-dependency, open-source **Manifest V3** browser extension (~34 KB total) that eliminates YouTube's hidden CPU, GPU, network, and memory overhead.
+<br />
+<br />
 
-[![Manifest V3](https://img.shields.io/badge/Manifest-V3-ff2a2a?style=flat-square&logo=googlechrome&logoColor=white)](manifest.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-3b82f6?style=flat-square)](#architecture)
-[![Privacy](https://img.shields.io/badge/Tracking-Zero%20%E2%80%A2%20100%25%20Local-8b5cf6?style=flat-square)](#privacy)
-[![Size](https://img.shields.io/badge/Package-~34%20KB-f59e0b?style=flat-square)](#packaging-a-release)
+<p>
+  <a href="#-see-it-in-action"><strong>See It In Action</strong></a> &nbsp;·&nbsp;
+  <a href="#-why-youtube-turbo"><strong>Why YouTube Turbo?</strong></a> &nbsp;·&nbsp;
+  <a href="#-features"><strong>Features</strong></a> &nbsp;·&nbsp;
+  <a href="#-architecture"><strong>Architecture</strong></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><strong>Quick Start</strong></a> &nbsp;·&nbsp;
+  <a href="#-deep-dive--faq"><strong>FAQ</strong></a>
+</p>
+
+<br />
+
+<a href="https://github.com/MeTheHan/youtubeturbo/releases">
+  <img src="./assets/hero-banner.jpg" alt="YouTube Turbo Hero Showcase" width="100%" />
+</a>
 
 </div>
 
 ---
 
-## 🎯 Why YouTube Turbo?
+## 🎬 See It In Action
 
-Modern YouTube ships megabytes of JavaScript, draws hidden 60fps Ambient Mode `<canvas>` frames even when you aren't looking, promotes ~200 static elements to GPU VRAM layers via `will-change`, downloads oversized thumbnails & avatars, and constantly fires background telemetry beacons.
+<div align="center">
+  <img src="./assets/demo.gif" alt="YouTube Turbo Workflow Demo" width="100%" />
+</div>
 
-**YouTube Turbo** targets those exact bottlenecks at both the **Chrome C++ network layer (`declarativeNetRequest`)** and the **browser rendering/compositor layer** — with a built-in **Before / After Benchmark** so you can verify every gain yourself.
+> **Workflow:** Pick a one-click preset (**Balanced**, **Turbo**, or **Ultra Lite**) to cut telemetry, hidden 60fps ambient canvases, and ~200 wasted GPU layers in real time — then switch to the **Benchmark** tab to run the built-in 3-second Deep Profiler and verify **Before → After** gains side by side.
 
 ---
 
-## 📊 Real-World Measured Impact
+## ⚡ Why YouTube Turbo?
 
-Measured on live YouTube sessions using YouTube Turbo's built-in **Quick Scan** & **3-Second Deep Profiler**:
+Even on fast hardware, modern YouTube quietly wastes CPU, GPU VRAM, and bandwidth: it renders hidden 60fps Ambient Mode `<canvas>` loops via `drawImage()`, promotes ~200 static elements to GPU layers via `will-change`, preloads oversized thumbnails and avatars, and continuously fires background telemetry beacons.
 
-| Metric | Before | With YouTube Turbo | Impact |
-| :--- | :---: | :---: | :---: |
-| **Hidden Ambient Mode `<canvas>` (60fps `drawImage`)** | `2` active | **`0`** | **100% eliminated** |
-| **Wasted `will-change` GPU VRAM Layers** | `~180–240` | **`0`** | **100% eliminated** |
-| **Home Page Hidden Preview Video Leak** | `1,037 KB` | **`0 KB`** | **100% eliminated** |
-| **Home Page JS Heap Peak** | `420.3 MB` | **`112.8 MB`** | **-73% peak RAM** |
-| **Main-Thread Long Tasks (>50ms) on `/watch`** | `26` (`2,376 ms`) | **`11` (`1,295 ms`)** | **-54% freeze time** |
-| **Watch Page Telemetry / Ping Noise** | Continuous | **`0`** *(keeps `watchtime`)* | **Zero telemetry leak** |
-| **Video Playback Dropped Frames** | Varies | **`0%`** (`158–159 FPS`) | **Butter-smooth** |
+**YouTube Turbo** eliminates those exact bottlenecks at both Chrome's **C++ network layer (`declarativeNetRequest`)** and the **rendering/compositor layer** — without adding bloat of its own (~35 KB total, zero dependencies).
+
+| Capability | Stock YouTube | General Ad / Script Blockers | Heavy All-in-One Enhancers | ⚡ **YouTube Turbo** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Blocks YouTube Telemetry & QoE Pings** *(keeps `watchtime`)* | ❌ | ⚠️ Partial | ❌ | ✅ **C++ DNR + JS Hook** |
+| **Kills Hidden 60fps Ambient `<canvas>` `drawImage` Loop** | ❌ | ❌ | ⚠️ CSS hide only | ✅ **JS No-Op + GPU Free** |
+| **Collapses ~200 Wasted `will-change` GPU VRAM Layers** | ❌ | ❌ | ❌ | ✅ **Automatic** |
+| **Downsizes Oversized Sidebar Thumbnails & Avatars (KB)** | ❌ | ❌ | ❌ | ✅ **`mqdefault` + `32–48px`** |
+| **Smart Video Codec (`No AV1` / `H.264 Only`) & 30fps Cap** | ❌ | ❌ | ⚠️ Separate ext. | ✅ **Built-In (3 APIs)** |
+| **Long-Session SPA Memory Trimmer** *(zero scroll jump)* | ❌ | ❌ | ❌ | ✅ **Idle-Scheduled** |
+| **Built-In 3s Deep Profiler & Before/After Benchmark** | ❌ | ❌ | ❌ | ✅ **Included** |
+| **Bundle Size & Runtime Dependencies** | — | Heavy | Heavy (React/Vue) | **~35 KB · 0 Deps** |
 
 ---
 
 ## ✨ Features
 
-### 🎛️ One-Click Quick Presets
-| Preset | Best For | What It Enables |
-| :--- | :--- | :--- |
-| **Balanced** | Users who want YouTube's exact visual feel | Blocks telemetry, kills Ambient canvases, optimizes thumbnails/avatars & off-screen rendering |
-| **Turbo** *(Default)* | Best everyday speed & quality balance | Balanced + disables UI animations, `will-change` bloat, blur/shadows, and long-session RAM bloat |
-| **Ultra Lite** | Older laptops, low-end GPUs, slow Wi-Fi / hotspots | Turbo + **H.264 Only**, **30fps Cap**, and **System Font Mode** |
-
-### 🎬 Video Player Engine
-- **Smart Video Codec Selector (`Auto` / `No AV1` / `H.264 Only`):** Intercepts `MediaSource.isTypeSupported`, `HTMLMediaElement.canPlayType`, and `navigator.mediaCapabilities.decodingInfo` to steer YouTube toward hardware-accelerated codecs.
-- **Optional 30fps Cap (Disable 60fps):** Cuts video decoding CPU/GPU usage by ~40–50% and bandwidth by ~30–40% on slower hardware or connections.
-
-### 🌐 Background & Data (KB) Savings
-- **Dual-Layer Telemetry Blocker:** Blocks `log_event`, `api/stats/qoe`, `api/stats/atr`, `delayplay`, `ptracking`, `csi_204`, `error_204`, `generate_204`, and `play.google.com/log` via `declarativeNetRequest` + `sendBeacon`/`fetch` interception — **without touching `watchtime`**, so your watch history and resume positions stay intact.
-- **Thumbnail & Avatar KB Optimizer:** Downsizes oversized sidebar thumbnails to lightweight `mqdefault.jpg` (320×180), shrinks feed/comment/sidebar avatars from `88–240px` down to `32–48px` (preserving large channel headers), and enforces `loading="lazy"` + `decoding="async"`.
-- **System Font Mode (Optional):** Blocks `Roboto` and `YouTube Sans` web font downloads at the network layer and renders with your native OS font.
-- **Smart Memory & GPU Rendering:** Uses `content-visibility: auto`, CSS `contain`, and `content-visibility: hidden` on inactive SPA views.
-- **Long-Session Memory Trimmer:** Safely prunes excess cards inside hidden SPA tabs and far-below-viewport comments/cards during browser idle time (`requestIdleCallback`) with zero scroll jumps.
-
-### 🎨 UI & Compositor Speedups
-- **Ambient Mode 60fps Canvas Killer:** Neutralizes hidden `#cinematics` `CanvasRenderingContext2D.drawImage` calls, patches `kevlar_watch_cinematics`, and releases canvas GPU memory.
-- **Hover Preview Blocker:** Stops inline preview players, animated `an_webp` downloads, and hidden Home/Feed `/youtubei/v1/player` fetches.
-- **Animation, Ripple & `will-change` Cleanup:** Removes sluggish UI transitions and collapses ~200 unnecessary GPU compositor layers.
-- **Blur & Heavy Shadow Removal:** Strips GPU-heavy `backdrop-filter` glass effects during scrolling.
-
-### 📈 Built-In Benchmark & Before/After Comparison
-- **Quick Scan:** Instant snapshot of DOM nodes, JS Heap (MB), Long Tasks (>50ms), and heaviest network resources.
-- **Deep Profile (3s):** Live 3-second sampler measuring **FPS**, **Jank frames**, **Hidden Dead DOM %**, **`will-change` GPU layers**, **DOM Mutations/sec**, **Timers & rAF/sec**, **INP / CLS**, **Oversized Images**, and **Video Dropped Frames**.
-- **Before → After Diff:** Click **Save Baseline** with Turbo OFF, turn Turbo ON, scan again, and view automatic percentage deltas side by side.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎛️ One-Click Quick Presets</h3>
+      <ul>
+        <li><strong>Balanced:</strong> Preserves YouTube's native look &amp; feel while blocking telemetry, hidden ambient canvases, and oversized media.</li>
+        <li><strong>Turbo (Default):</strong> Best everyday speed &amp; quality balance — disables UI transitions, blur, ~200 wasted <code>will-change</code> layers, and long-session RAM bloat.</li>
+        <li><strong>Ultra Lite:</strong> Built for older laptops &amp; slow Wi-Fi — enables <strong>H.264 Only</strong>, <strong>30fps Cap</strong>, and <strong>System Font Mode</strong>.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🎬 Video Player Engine</h3>
+      <ul>
+        <li><strong>Smart Codec Selector:</strong> Choose <code>Auto</code>, <code>No AV1</code>, or <code>H.264 Only</code> across <code>MediaSource.isTypeSupported</code>, <code>canPlayType</code>, and <code>mediaCapabilities.decodingInfo</code>.</li>
+        <li><strong>Optional 30fps Cap:</strong> Disables 60fps streams to cut video decoding CPU/GPU load ~40–50% and bandwidth ~30–40%.</li>
+        <li><strong>Hardware Overlay Friendly:</strong> Zero interference with main player playback, subtitles, or resume positions.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌐 Background &amp; Data (KB) Savings</h3>
+      <ul>
+        <li><strong>Dual-Layer Telemetry Blocker:</strong> Stops <code>log_event</code>, <code>qoe</code>, <code>atr</code>, <code>delayplay</code>, <code>ptracking</code>, <code>csi_204</code>, <code>error_204</code>, <code>generate_204</code>, and <code>play.google.com/log</code>.</li>
+        <li><strong>Thumbnail &amp; Avatar Diet:</strong> Rewrites oversized sidebar thumbnails to <code>mqdefault.jpg</code>, shrinks small avatars to <code>32–48px</code>, and sets <code>lazy</code>/<code>async</code> decode.</li>
+        <li><strong>System Font Mode:</strong> Blocks <code>Roboto</code> &amp; <code>YouTube Sans</code> downloads at the network layer and renders with your native OS font.</li>
+        <li><strong>Long-Session Memory Trimmer:</strong> Safely prunes excess hidden SPA cards &amp; far-below-fold comments during idle time.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🎨 UI, GPU &amp; Live Benchmark</h3>
+      <ul>
+        <li><strong>Ambient 60fps Canvas Killer:</strong> Stops hidden <code>#cinematics</code> <code>drawImage()</code> blitting, patches <code>kevlar_watch_cinematics</code>, and releases GPU textures.</li>
+        <li><strong>Hover Preview Blocker:</strong> Blocks inline preview players, animated <code>an_webp</code> downloads, and hidden Home/Feed <code>/player</code> fetches.</li>
+        <li><strong>Quick Scan &amp; Deep Profile (3s):</strong> Measures FPS, Jank, JS Heap, Hidden Dead DOM %, <code>will-change</code> layers, Mutations/sec, INP/CLS, and Video Drop %.</li>
+        <li><strong>Before → After Diff:</strong> Save any run as a baseline and compare percentage improvements side by side.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## 🏗️ Architecture
 
-```text
-youtube-turbo/
-├── manifest.json         # Manifest V3 config (DNR rulesets, MAIN + ISOLATED scripts)
-├── background.js         # Service worker: toggles DNR rulesets & batches live stats
-├── page-hook.js          # MAIN-world hook: telemetry/preview fetch, codecs, 60fps, canvas killer, 3s runtime profiler
-├── content.js            # ISOLATED engine: live CSS classes, thumbnail/avatar optimizer, memory trimmer, diagnostics
-├── content.css           # Zero-overhead document_start CSS optimization rules
-├── rules_telemetry.json  # C++ network-layer telemetry blocking rules
-├── rules_previews.json   # C++ network-layer animated WebP preview blocking rules
-├── rules_fonts.json      # C++ network-layer optional web font blocking rules
-├── popup.html / .css / .js  # Modern 2-tab UI: Presets, Live Stats, Settings & Before/After Benchmark
-└── build-release.ps1     # One-click release .zip packager
+YouTube Turbo splits its work cleanly across Chrome's native **C++ `declarativeNetRequest` engine**, a **`MAIN`-world script** (`page-hook.js`), an **`ISOLATED`-world content engine** (`content.js` + `content.css`), and a lightweight **Service Worker** (`background.js`):
+
+```mermaid
+flowchart TD
+    User["User Popup UI (popup.html / popup.js)"] -->|"Sync Settings"| SyncStorage["chrome.storage.sync"]
+    SyncStorage -->|"Toggle Rulesets"| SW["Service Worker (background.js)"]
+    SW -->|"Enable / Disable"| DNR["Chrome C++ declarativeNetRequest"]
+    DNR --> R1["rules_telemetry.json (9 rules)"]
+    DNR --> R2["rules_previews.json (an_webp)"]
+    DNR --> R3["rules_fonts.json (Roboto / YTSans)"]
+
+    SyncStorage -->|"Live Apply at document_start"| Content["Isolated Engine (content.js + content.css)"]
+    Content -->|"CSS Classes & Containment"| DOM["YouTube DOM & GPU Layers"]
+    Content -->|"Idle Media & RAM Sweep"| DOM
+    Content -->|"postMessage Config"| PageHook["MAIN-World Hook (page-hook.js)"]
+
+    PageHook -->|"Intercept sendBeacon & fetch"| Net["Telemetry & Hidden Preview Guard"]
+    PageHook -->|"Filter MediaSource & decodingInfo"| Player["YouTube Video Player (Codecs / 30fps)"]
+    PageHook -->|"No-Op #cinematics drawImage"| Canvas["Ambient Mode Canvas Killer"]
+
+    PageHook -->|"Batched Byte Stats & 3s Runtime"| Content
+    Content -->|"Aggregated Deltas"| SW
+    SW -->|"Persist Local Stats"| LocalStorage["chrome.storage.local"]
+    LocalStorage -->|"Live KPIs & Before/After Diff"| User
 ```
 
 ---
 
-## 🚀 Installation (Chrome / Edge / Brave / Opera / Vivaldi)
+## 🔍 Deep-Dive & FAQ
 
-1. Download or clone this repository:
-   ```bash
-   git clone https://github.com/MeTheHan/youtubeturbo.git
-   ```
-2. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
-3. Toggle **Developer mode** ON (top right).
-4. Click **Load unpacked** and select the `youtube-turbo` folder.
-5. Open YouTube — optimizations activate immediately!
+<details>
+<summary><strong>📊 Real-World Measured Benchmarks (Quick Scan &amp; 3-Second Deep Profiler)</strong></summary>
+
+<br />
+
+Measured on live Chromium sessions (`/` Home and `/watch` Video pages) using YouTube Turbo's built-in profiler:
+
+| Metric | Before | With YouTube Turbo | Delta |
+| :--- | :---: | :---: | :---: |
+| **Hidden Ambient `<canvas>` (`drawImage` @ 60fps)** | `2` active | **`0`** | **-100%** |
+| **Wasted `will-change` GPU VRAM Layers** | `~180–240` | **`0`** | **-100%** |
+| **Home Page Hidden Preview Video Leak** | `1,037 KB` | **`0 KB`** | **-100%** |
+| **Home Page Peak JS Heap** | `420.3 MB` | **`112.8 MB`** | **-73%** |
+| **Main-Thread Long Tasks (>50ms) on `/watch`** | `26` (`2,376 ms`) | **`11` (`1,295 ms`)** | **-46% time** |
+| **Video Page API/JSON Telemetry Noise** | Continuous | **`0`** *(keeps `watchtime`)* | **0 leaks** |
+| **Live Playback Smoothness** | Varies | **`158–159 FPS · 0% Drop`** | **Zero jank** |
+
+</details>
+
+<details>
+<summary><strong>🔒 Technical &amp; Privacy Deep-Dive (What Gets Blocked vs. Preserved)</strong></summary>
+
+<br />
+
+- **100% Local Execution:** Zero external servers, zero analytics, zero remote code.
+- **Minimal Permissions:** Only `storage` (your local preferences, counters, and benchmark baseline) and `declarativeNetRequest` (static JSON blocking rules).
+- **Blocked Telemetry Endpoints:** `/youtubei/v1/log_event`, `/api/stats/qoe`, `/api/stats/atr`, `/api/stats/delayplay`, `/ptracking`, `/csi_204`, `/error_204`, `/generate_204`, and `play.google.com/log`.
+- **Intentionally Preserved:** `/api/stats/watchtime`, `/api/stats/playback`, `/youtubei/v1/player/heartbeat`, and `/youtubei/v1/guide` — so your **watch history**, **resume positions**, **live streams**, and **subscriptions sidebar** never break.
+
+</details>
+
+<details>
+<summary><strong>❓ Frequently Asked Questions (FAQ)</strong></summary>
+
+<br />
+
+**Does YouTube Turbo block YouTube ads?**
+No. YouTube Turbo is strictly a **performance, bandwidth, and GPU/RAM optimizer**. It works cleanly alongside ad blockers or SponsorBlock.
+
+**Will `H.264 Only` limit my video resolution?**
+Yes — YouTube serves H.264 up to **1080p**. That is why `Auto` is the default; switch to `No AV1` or `H.264 Only` (or the **Ultra Lite** preset) if you have an older laptop, high CPU fan noise, or stuttering playback.
+
+**Why does JS Heap stay around ~110–180 MB even with Turbo enabled?**
+YouTube's own core `desktop_polymer.js` + `player_es6.js` bundles (~6–7 MB of minified JS) create a ~100–140 MB V8 baseline that no extension can remove. YouTube Turbo eliminates peak spikes (e.g., 420 MB → 112 MB), frees GPU VRAM layers (`canvases` & `will-change`), and trims long-session DOM growth.
+
+**Do I need to refresh YouTube after toggling settings?**
+UI, CSS, telemetry, thumbnail/avatar, and memory settings apply **instantly** to all open YouTube tabs. Video codec (`No AV1` / `H.264 Only`) and `30fps Cap` apply on the next video load or page refresh.
+
+</details>
 
 ---
 
-## 📦 Packaging a Release
+## 🚀 Quick Start
 
-To build a clean `.zip` ready for **GitHub Releases** or the **Chrome Web Store**:
+### Install Unpacked (Chrome / Edge / Brave / Opera / Vivaldi)
+
+```bash
+git clone https://github.com/MeTheHan/youtubeturbo.git
+```
+
+1. Open `chrome://extensions` *(or `edge://extensions` / `brave://extensions`)*.
+2. Enable **Developer mode** in the top-right corner.
+3. Click **Load unpacked** and select the cloned `youtubeturbo` folder.
+4. Open YouTube — optimizations activate immediately!
+
+### Local Development & Release Packaging
+
+No `npm install`, no bundler, and no build step required. Validate syntax and build a Chrome Web Store / GitHub Release `.zip` package with:
 
 ```powershell
+# Validate JavaScript syntax
+node --check background.js
+node --check page-hook.js
+node --check content.js
+node --check popup.js
+
+# Build clean release package -> dist/youtube-turbo-v5.1.0.zip
 .\build-release.ps1
 ```
 
-This outputs `dist/youtube-turbo-vX.Y.Z.zip`.
+---
+
+## 📈 Star History
+
+<div align="center">
+  <a href="https://star-history.com/#MeTheHan/youtubeturbo&Date">
+    <img src="https://api.star-history.com/svg?repos=MeTheHan/youtubeturbo&type=Date&theme=dark" alt="Star History Chart" width="100%" />
+  </a>
+</div>
 
 ---
 
-## 🔒 Privacy
+<div align="center">
 
-- **100% local execution** — zero analytics, zero external servers, zero data collection.
-- Uses only minimal permissions: `storage` (your local settings/stats) and `declarativeNetRequest` (network-level telemetry/preview/font blocking).
+If **YouTube Turbo** made your YouTube faster, consider giving it a ⭐ on GitHub!
 
----
+[Report a Bug](https://github.com/MeTheHan/youtubeturbo/issues/new?template=bug_report.md) · [Request a Feature](https://github.com/MeTheHan/youtubeturbo/issues/new?template=feature_request.md) · [Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md) · [MIT License](./LICENSE)
 
-## 📄 License
-
-Released under the [MIT License](LICENSE). Contributions, issues, and PRs are welcome!
+</div>

@@ -111,6 +111,14 @@
     };
   }
 
+  let lastUserActionTime = 0;
+  const markUserAction = () => {
+    lastUserActionTime = Date.now();
+  };
+  document.addEventListener('pointerdown', markUserAction, true);
+  document.addEventListener('click', markUserAction, true);
+  document.addEventListener('keydown', markUserAction, true);
+
   function isFeedBrowsePage() {
     const p = location.pathname;
     return p === '/' || p.startsWith('/feed/') || p.startsWith('/results');
@@ -118,6 +126,7 @@
 
   function isHiddenPreviewApiUrl(url) {
     if (!url || typeof url !== 'string') return false;
+    if (url.includes('/reel/') || url.includes('shorts')) return false;
     return url.includes('/youtubei/v1/player') || url.includes('/api/timedtext');
   }
 
@@ -145,9 +154,15 @@
           }
 
           // 2b. Block hidden hover-preview /player & /timedtext calls on Home/Feed/Search
+          // Never block if the user clicked/navigated within the last 3s (protects Shorts & video clicks!)
+          const isRecentUserClick = Date.now() - lastUserActionTime < 3000;
+          const hasActiveShorts = Boolean(document.querySelector('ytd-shorts:not([hidden])'));
+
           if (
             config.disableHoverPreviews &&
             isFeedBrowsePage() &&
+            !isRecentUserClick &&
+            !hasActiveShorts &&
             isHiddenPreviewApiUrl(url) &&
             !document.querySelector('ytd-miniplayer[active]')
           ) {
