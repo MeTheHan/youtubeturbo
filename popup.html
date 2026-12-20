@@ -18,7 +18,7 @@
         <div class="brand-text">
           <div class="title-row">
             <h1>YouTube Turbo</h1>
-            <span class="version-pill">v5.1.1</span>
+            <span class="version-pill">v5.2</span>
           </div>
           <div class="status-row">
             <span id="statusDot" class="status-dot"></span>
@@ -112,6 +112,28 @@
               <span class="slider"></span>
             </div>
           </label>
+
+          <label class="feature-row" for="stopChannelTrailers">
+            <div class="feature-info">
+              <span class="feature-title">Stop Channel Trailer Autoplay</span>
+              <span class="feature-desc">Pauses auto-playing featured trailers on channel pages (manual play still works).</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="stopChannelTrailers" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="cleanPlayerOverlays">
+            <div class="feature-info">
+              <span class="feature-title">Clean Player Overlays <span class="chip">GPU</span></span>
+              <span class="feature-desc">Hides endscreen cards, info teasers, and heavy player gradients.</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="cleanPlayerOverlays" />
+              <span class="slider"></span>
+            </div>
+          </label>
         </section>
 
         <section class="group-card">
@@ -161,6 +183,28 @@
             </div>
           </label>
 
+          <label class="feature-row" for="blockStoryboards">
+            <div class="feature-info">
+              <span class="feature-title">Block Seekbar Storyboards <span class="chip">MB</span></span>
+              <span class="feature-desc">Stops large timeline sprite sheet downloads (saves 1–2 MB on long videos).</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="blockStoryboards" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="feature-row" for="autoCollapseLiveChat">
+            <div class="feature-info">
+              <span class="feature-title">Auto-Collapse Live Chat <span class="chip">RAM</span></span>
+              <span class="feature-desc">Collapses heavy live chat iframe once per stream (saves ~150–300 MB RAM).</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="autoCollapseLiveChat" />
+              <span class="slider"></span>
+            </div>
+          </label>
+
           <label class="feature-row" for="optimizeRendering">
             <div class="feature-info">
               <span class="feature-title">Smart Memory &amp; GPU Rendering</span>
@@ -186,6 +230,17 @@
 
         <section class="group-card">
           <div class="group-title">UI &amp; Compositor Speedups</div>
+
+          <label class="feature-row" for="turboLogo">
+            <div class="feature-info">
+              <span class="feature-title">Turbo Topbar Logo <span class="chip">UI</span></span>
+              <span class="feature-desc">Replaces YouTube / Premium wordmark with Turbo (original Play icon).</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="turboLogo" />
+              <span class="slider"></span>
+            </div>
+          </label>
 
           <label class="feature-row" for="disableAmbientMode">
             <div class="feature-info">
@@ -265,7 +320,7 @@
     </section>
 
     <footer class="footer">
-      <span class="footer-brand">Open Source • MIT</span>
+      <span class="footer-brand" title="Press Alt+Shift+T anywhere to toggle YouTube Turbo">Alt+Shift+T • MIT</span>
       <div class="footer-right">
         <button id="clearStatsBtn" class="ghost-btn" type="button">Reset Stats</button>
         <button id="resetBtn" class="ghost-btn" type="button">Defaults</button>

@@ -9,12 +9,17 @@
     disableBlurAndShadows: true,
     optimizeRendering: true,
     trimLongSessionMemory: true,
+    autoCollapseLiveChat: true,
+    stopChannelTrailers: true,
+    cleanPlayerOverlays: false,
+    blockStoryboards: false,
     blockTelemetry: true,
     optimizeThumbnails: true,
     optimizeAvatars: true,
     useSystemFont: false,
     codecMode: 'auto',
-    disable60fps: false
+    disable60fps: false,
+    turboLogo: true
   };
 
   const CLASS_MAP = {
@@ -24,7 +29,9 @@
     disableAnimations: 'yt-turbo-no-animations',
     disableBlurAndShadows: 'yt-turbo-no-blur',
     optimizeRendering: 'yt-turbo-content-vis',
-    useSystemFont: 'yt-turbo-system-font'
+    useSystemFont: 'yt-turbo-system-font',
+    turboLogo: 'yt-turbo-logo',
+    cleanPlayerOverlays: 'yt-turbo-clean-player'
   };
 
   let currentSettings = { ...DEFAULT_SETTINGS };
@@ -81,12 +88,17 @@
     }
     syncPageHookConfig();
 
+    if (currentSettings.enabled && currentSettings.turboLogo) {
+      mountTurboLogos();
+    }
+
     if (
       currentSettings.enabled &&
       (currentSettings.optimizeThumbnails ||
         currentSettings.optimizeAvatars ||
         currentSettings.disableAmbientMode ||
-        currentSettings.disableHoverPreviews)
+        currentSettings.disableHoverPreviews ||
+        currentSettings.autoCollapseLiveChat)
     ) {
       scheduleMediaScan();
     }
@@ -114,38 +126,181 @@
     });
   }
 
-  // 2. Stop hidden inline hover-preview video playback
-  function blockInlinePreviewPlayback(event) {
-    if (!currentSettings.enabled || !currentSettings.disableHoverPreviews) return;
+  // 1b. Mount exact YouTube Play icon + custom ultra-condensed "Turbo" vector wordmark (Trusted-Types safe)
+  function createTurboLogoNode() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const wrap = document.createElement('span');
+    wrap.className = 'yt-turbo-brand-logo';
+    wrap.setAttribute('aria-hidden', 'true');
 
-    const target = event.target;
-    if (!(target instanceof HTMLVideoElement)) return;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 80 20');
+    svg.setAttribute('width', '80');
+    svg.setAttribute('height', '20');
+    svg.setAttribute('fill', 'none');
 
-    const isPreviewVideo =
-      target.closest('ytd-video-preview') ||
-      target.closest('#video-preview') ||
-      target.closest('#inline-preview-player');
+    // Exact official YouTube red Play squircle + white triangle
+    const playBg = document.createElementNS(NS, 'path');
+    playBg.setAttribute(
+      'd',
+      'M27.9727 3.12324C27.6435 1.89323 26.6768 0.926623 25.4468 0.597366C23.2197 2.24288e-07 14.285 0 14.285 0C14.285 0 5.35042 2.24288e-07 3.12323 0.597366C1.89323 0.926623 0.926623 1.89323 0.597366 3.12324C2.24288e-07 5.35042 0 10 0 10C0 10 2.24288e-07 14.6496 0.597366 16.8768C0.926623 18.1068 1.89323 19.0734 3.12323 19.4026C5.35042 20 14.285 20 14.285 20C14.285 20 23.2197 20 25.4468 19.4026C26.6768 19.0734 27.6435 18.1068 27.9727 16.8768C28.5701 14.6496 28.5701 10 28.5701 10C28.5701 10 28.5677 5.35042 27.9727 3.12324Z'
+    );
+    playBg.setAttribute('fill', '#FF0033');
 
-    if (
-      isPreviewVideo &&
-      !target.closest('#movie_player') &&
-      !target.closest('#shorts-player') &&
-      !target.closest('ytd-shorts')
-    ) {
-      try {
-        target.pause();
-        target.muted = true;
-        target.removeAttribute('src');
-        target.load();
-        queueStats(1, 280000, 0);
-      } catch (_) {
-        // Ignore media reset errors
+    const playTri = document.createElementNS(NS, 'path');
+    playTri.setAttribute('d', 'M11.4253 14.2854L18.8477 10.0004L11.4253 5.71533V14.2854Z');
+    playTri.setAttribute('fill', '#FFFFFF');
+
+    // Hand-tuned ultra-condensed geometric "Turbo" wordmark matching YouTube/Premium proportions
+    const wordGroup = document.createElementNS(NS, 'g');
+    wordGroup.setAttribute('fill', 'currentColor');
+
+    // T
+    const letterT = document.createElementNS(NS, 'path');
+    letterT.setAttribute('d', 'M32.1 1.7H41.9V4.05H38.4V18.3H35.6V4.05H32.1V1.7Z');
+
+    // u
+    const letterU = document.createElementNS(NS, 'path');
+    letterU.setAttribute(
+      'd',
+      'M43.0 5.9H45.65V14.4C45.65 15.75 46.1 16.35 46.95 16.35C47.7 16.35 48.25 15.85 48.65 15.05V5.9H51.3V18.3H48.85L48.7 16.85C48.0 17.95 47.0 18.55 45.85 18.55C44.05 18.55 43.0 17.35 43.0 14.85V5.9Z'
+    );
+
+    // r
+    const letterR = document.createElementNS(NS, 'path');
+    letterR.setAttribute(
+      'd',
+      'M53.3 5.9H55.75L55.9 7.8C56.45 6.45 57.35 5.65 58.65 5.65C58.95 5.65 59.2 5.7 59.45 5.8V8.4C59.1 8.3 58.75 8.25 58.35 8.25C57.15 8.25 56.35 8.95 55.95 10.15V18.3H53.3V5.9Z'
+    );
+
+    // b (with evenodd counter)
+    const letterB = document.createElementNS(NS, 'path');
+    letterB.setAttribute('fill-rule', 'evenodd');
+    letterB.setAttribute('clip-rule', 'evenodd');
+    letterB.setAttribute(
+      'd',
+      'M60.65 1.3H63.3V7.15C63.9 6.15 64.85 5.65 65.9 5.65C67.8 5.65 68.9 7.15 68.9 10.55V13.65C68.9 17.05 67.75 18.55 65.85 18.55C64.75 18.55 63.85 18.0 63.2 17.0L63.05 18.3H60.65V1.3ZM64.8 7.85C64.0 7.85 63.55 8.35 63.3 9.1V15.1C63.55 15.85 64.0 16.35 64.8 16.35C65.75 16.35 66.2 15.55 66.2 13.7V10.5C66.2 8.65 65.75 7.85 64.8 7.85Z'
+    );
+
+    // o (with evenodd counter)
+    const letterO = document.createElementNS(NS, 'path');
+    letterO.setAttribute('fill-rule', 'evenodd');
+    letterO.setAttribute('clip-rule', 'evenodd');
+    letterO.setAttribute(
+      'd',
+      'M74.4 5.65C77.05 5.65 78.6 7.35 78.6 10.8V13.4C78.6 16.85 77.05 18.55 74.4 18.55C71.75 18.55 70.2 16.85 70.2 13.4V10.8C70.2 7.35 71.75 5.65 74.4 5.65ZM74.4 7.8C73.35 7.8 72.9 8.65 72.9 10.75V13.45C72.9 15.55 73.35 16.4 74.4 16.4C75.45 16.4 75.9 15.55 75.9 13.45V10.75C75.9 8.65 75.45 7.8 74.4 7.8Z'
+    );
+
+    wordGroup.appendChild(letterT);
+    wordGroup.appendChild(letterU);
+    wordGroup.appendChild(letterR);
+    wordGroup.appendChild(letterB);
+    wordGroup.appendChild(letterO);
+
+    svg.appendChild(playBg);
+    svg.appendChild(playTri);
+    svg.appendChild(wordGroup);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  function mountTurboLogos() {
+    const logoIcons = document.querySelectorAll('ytd-topbar-logo-renderer #logo-icon');
+    for (let i = 0; i < logoIcons.length; i++) {
+      const container = logoIcons[i];
+      if (!container.querySelector('.yt-turbo-brand-logo')) {
+        container.appendChild(createTurboLogoNode());
       }
     }
   }
 
-  document.addEventListener('play', blockInlinePreviewPlayback, true);
-  document.addEventListener('playing', blockInlinePreviewPlayback, true);
+  // 2. Stop hidden inline hover-preview & unsolicited channel trailer video playback
+  let lastTrailerInteractTime = 0;
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (e.target && e.target.closest && e.target.closest('ytd-channel-video-player-renderer')) {
+        lastTrailerInteractTime = Date.now();
+      }
+    },
+    true
+  );
+
+  function blockUnwantedVideoPlayback(event) {
+    if (!currentSettings.enabled) return;
+
+    const target = event.target;
+    if (!(target instanceof HTMLVideoElement)) return;
+
+    // 2a. Hidden hover previews
+    if (currentSettings.disableHoverPreviews) {
+      const isPreviewVideo =
+        target.closest('ytd-video-preview') ||
+        target.closest('#video-preview') ||
+        target.closest('#inline-preview-player');
+
+      if (
+        isPreviewVideo &&
+        !target.closest('#movie_player') &&
+        !target.closest('#shorts-player') &&
+        !target.closest('ytd-shorts')
+      ) {
+        try {
+          target.pause();
+          target.muted = true;
+          target.removeAttribute('src');
+          target.load();
+          queueStats(1, 280000, 0);
+        } catch (_) {
+          // Ignore media reset errors
+        }
+        return;
+      }
+    }
+
+    // 2b. Unsolicited channel homepage trailer autoplay (allows manual user click)
+    if (currentSettings.stopChannelTrailers && target.closest('ytd-channel-video-player-renderer')) {
+      const userClickedTrailer = Date.now() - lastTrailerInteractTime < 2000;
+      if (!userClickedTrailer) {
+        try {
+          target.pause();
+          queueStats(1, 520000, 0);
+        } catch (_) {
+          // Ignore pause errors
+        }
+      }
+    }
+  }
+
+  document.addEventListener('play', blockUnwantedVideoPlayback, true);
+  document.addEventListener('playing', blockUnwantedVideoPlayback, true);
+
+  // 2c. Auto-collapse Live Chat iframe once per video (saves ~150-300 MB RAM; respects manual reopen)
+  let collapsedChatUrl = '';
+
+  function maybeCollapseLiveChat() {
+    if (!currentSettings.enabled || !currentSettings.autoCollapseLiveChat) return;
+    if (!location.pathname.startsWith('/watch') && !location.pathname.startsWith('/live')) return;
+
+    const currentUrl = location.pathname + location.search;
+    if (collapsedChatUrl === currentUrl) return;
+
+    const chatFrame = document.querySelector('ytd-live-chat-frame');
+    if (!chatFrame || chatFrame.hasAttribute('collapsed')) return;
+
+    const hideBtn = chatFrame.querySelector(
+      '#show-hide-button button, ytd-toggle-button-renderer button, button[aria-label]'
+    );
+    if (hideBtn && chatFrame.querySelector('iframe#chatframe')) {
+      collapsedChatUrl = currentUrl;
+      try {
+        hideBtn.click();
+        queueStats(1, 180000, 0);
+      } catch (_) {
+        // Ignore click errors
+      }
+    }
+  }
 
   // 3. Thumbnail & Avatar KB / Decoding Optimizer
   const OVERSIZED_THUMB_REGEX = /^https:\/\/i\.ytimg\.com\/vi(?:_webp)?\/([a-zA-Z0-9_-]{11})\/(?:hq720|maxresdefault|sddefault)\.(?:jpg|webp)/;
@@ -265,6 +420,16 @@
       }
     }
 
+    // 3e. Ensure custom Turbo topbar logo is mounted if enabled
+    if (currentSettings.turboLogo) {
+      mountTurboLogos();
+    }
+
+    // 3f. Auto-collapse Live Chat iframe once per video if enabled
+    if (currentSettings.autoCollapseLiveChat) {
+      maybeCollapseLiveChat();
+    }
+
     if (optimizedCount > 0) {
       queueStats(0, estimatedSavedBytes, optimizedCount);
     }
@@ -282,6 +447,9 @@
 
   function startDomEnhancements() {
     injectPreconnectHints();
+    if (currentSettings.enabled && currentSettings.turboLogo) {
+      mountTurboLogos();
+    }
     scheduleMediaScan();
 
     const observer = new MutationObserver(() => {
@@ -290,7 +458,8 @@
         (currentSettings.optimizeThumbnails ||
           currentSettings.optimizeAvatars ||
           currentSettings.disableAmbientMode ||
-          currentSettings.disableHoverPreviews)
+          currentSettings.disableHoverPreviews ||
+          currentSettings.autoCollapseLiveChat)
       ) {
         scheduleMediaScan();
       }

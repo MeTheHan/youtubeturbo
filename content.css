@@ -141,3 +141,43 @@ html.yt-turbo-enabled.yt-turbo-system-font h3 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
 }
 
+/* =========================================================
+   7. Custom Topbar Turbo Logo (Exact YouTube Play + Condensed Turbo SVG)
+   ========================================================= */
+.yt-turbo-brand-logo {
+  display: none !important;
+  align-items: center;
+  height: 20px;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+.yt-turbo-brand-logo svg {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+html.yt-turbo-enabled.yt-turbo-logo ytd-topbar-logo-renderer #logo-icon > *:not(.yt-turbo-brand-logo) {
+  display: none !important;
+}
+
+html.yt-turbo-enabled.yt-turbo-logo ytd-topbar-logo-renderer #logo-icon .yt-turbo-brand-logo {
+  display: inline-flex !important;
+}
+
+/* =========================================================
+   8. Clean Video Player Overlays (Endscreens, Cards & Gradients)
+   ========================================================= */
+html.yt-turbo-enabled.yt-turbo-clean-player .ytp-ce-element,
+html.yt-turbo-enabled.yt-turbo-clean-player .ytp-cards-teaser,
+html.yt-turbo-enabled.yt-turbo-clean-player .ytp-cards-button,
+html.yt-turbo-enabled.yt-turbo-clean-player .branding-img-container,
+html.yt-turbo-enabled.yt-turbo-clean-player .ytp-gradient-top,
+html.yt-turbo-enabled.yt-turbo-clean-player .ytp-gradient-bottom {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+

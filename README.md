@@ -91,7 +91,8 @@ Even on fast hardware, modern YouTube quietly wastes CPU, GPU VRAM, and bandwidt
       <ul>
         <li><strong>Smart Codec Selector:</strong> Choose <code>Auto</code>, <code>No AV1</code>, or <code>H.264 Only</code> across <code>MediaSource.isTypeSupported</code>, <code>canPlayType</code>, and <code>mediaCapabilities.decodingInfo</code>.</li>
         <li><strong>Optional 30fps Cap:</strong> Disables 60fps streams to cut video decoding CPU/GPU load ~40–50% and bandwidth ~30–40%.</li>
-        <li><strong>Hardware Overlay Friendly:</strong> Zero interference with main player playback, subtitles, or resume positions.</li>
+        <li><strong>Stop Channel Trailer Autoplay:</strong> Pauses unsolicited featured trailer videos on channel homepages while preserving manual play.</li>
+        <li><strong>Clean Player Overlays:</strong> Optionally removes endscreen cards, info teasers, and heavy gradient layers over the video plane.</li>
       </ul>
     </td>
   </tr>
@@ -101,8 +102,8 @@ Even on fast hardware, modern YouTube quietly wastes CPU, GPU VRAM, and bandwidt
       <ul>
         <li><strong>Dual-Layer Telemetry Blocker:</strong> Stops <code>log_event</code>, <code>qoe</code>, <code>atr</code>, <code>delayplay</code>, <code>ptracking</code>, <code>csi_204</code>, <code>error_204</code>, <code>generate_204</code>, and <code>play.google.com/log</code>.</li>
         <li><strong>Thumbnail &amp; Avatar Diet:</strong> Rewrites oversized sidebar thumbnails to <code>mqdefault.jpg</code>, shrinks small avatars to <code>32–48px</code>, and sets <code>lazy</code>/<code>async</code> decode.</li>
-        <li><strong>System Font Mode:</strong> Blocks <code>Roboto</code> &amp; <code>YouTube Sans</code> downloads at the network layer and renders with your native OS font.</li>
-        <li><strong>Long-Session Memory Trimmer:</strong> Safely prunes excess hidden SPA cards &amp; far-below-fold comments during idle time.</li>
+        <li><strong>System Font &amp; Storyboard Blocker:</strong> Optionally blocks <code>Roboto</code>/<code>YouTube Sans</code> fonts and large seekbar storyboard sheets (<code>i.ytimg.com/sb/*</code>) at the C++ DNR layer.</li>
+        <li><strong>Auto-Collapse Live Chat &amp; RAM Trimmer:</strong> Collapses heavy ~150–300 MB live chat iframes once per stream and prunes excess hidden SPA DOM during idle time.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -110,8 +111,9 @@ Even on fast hardware, modern YouTube quietly wastes CPU, GPU VRAM, and bandwidt
       <ul>
         <li><strong>Ambient 60fps Canvas Killer:</strong> Stops hidden <code>#cinematics</code> <code>drawImage()</code> blitting, patches <code>kevlar_watch_cinematics</code>, and releases GPU textures.</li>
         <li><strong>Hover Preview Blocker:</strong> Blocks inline preview players, animated <code>an_webp</code> downloads, and hidden Home/Feed <code>/player</code> fetches.</li>
-        <li><strong>Quick Scan &amp; Deep Profile (3s):</strong> Measures FPS, Jank, JS Heap, Hidden Dead DOM %, <code>will-change</code> layers, Mutations/sec, INP/CLS, and Video Drop %.</li>
-        <li><strong>Before → After Diff:</strong> Save any run as a baseline and compare percentage improvements side by side.</li>
+        <li><strong>Pixel-Matched Turbo Topbar Logo:</strong> Replaces YouTube/Premium wordmark with an exact Play icon + ultra-condensed <code>Turbo</code> vector SVG (toggleable live, dark &amp; light theme aware).</li>
+        <li><strong>Global Shortcut &amp; Live Badge:</strong> Press <code>Alt+Shift+T</code> anywhere to toggle ON/OFF and see live blocked counts right on the toolbar icon.</li>
+        <li><strong>Quick Scan, Deep Profile (3s) &amp; Before → After Diff:</strong> Measures FPS, Jank, JS Heap, Hidden Dead DOM %, <code>will-change</code> layers, INP/CLS, and Video Drop %.</li>
       </ul>
     </td>
   </tr>
@@ -131,6 +133,7 @@ flowchart TD
     DNR --> R1["rules_telemetry.json (9 rules)"]
     DNR --> R2["rules_previews.json (an_webp)"]
     DNR --> R3["rules_fonts.json (Roboto / YTSans)"]
+    DNR --> R4["rules_storyboards.json (Seekbar SB)"]
 
     SyncStorage -->|"Live Apply at document_start"| Content["Isolated Engine (content.js + content.css)"]
     Content -->|"CSS Classes & Containment"| DOM["YouTube DOM & GPU Layers"]
@@ -227,7 +230,7 @@ node --check page-hook.js
 node --check content.js
 node --check popup.js
 
-# Build clean release package -> dist/youtube-turbo-v5.1.0.zip
+# Build clean release package -> dist/youtube-turbo-v5.2.0.zip
 .\build-release.ps1
 ```
 

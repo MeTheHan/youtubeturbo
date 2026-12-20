@@ -12,12 +12,17 @@
         disableBlurAndShadows: false,
         optimizeRendering: true,
         trimLongSessionMemory: false,
+        autoCollapseLiveChat: true,
+        stopChannelTrailers: true,
+        cleanPlayerOverlays: false,
+        blockStoryboards: false,
         blockTelemetry: true,
         optimizeThumbnails: true,
         optimizeAvatars: true,
         useSystemFont: false,
         codecMode: 'auto',
-        disable60fps: false
+        disable60fps: false,
+        turboLogo: true
       }
     },
     turbo: {
@@ -30,12 +35,17 @@
         disableBlurAndShadows: true,
         optimizeRendering: true,
         trimLongSessionMemory: true,
+        autoCollapseLiveChat: true,
+        stopChannelTrailers: true,
+        cleanPlayerOverlays: false,
+        blockStoryboards: false,
         blockTelemetry: true,
         optimizeThumbnails: true,
         optimizeAvatars: true,
         useSystemFont: false,
         codecMode: 'auto',
-        disable60fps: false
+        disable60fps: false,
+        turboLogo: true
       }
     },
     ultra: {
@@ -48,12 +58,17 @@
         disableBlurAndShadows: true,
         optimizeRendering: true,
         trimLongSessionMemory: true,
+        autoCollapseLiveChat: true,
+        stopChannelTrailers: true,
+        cleanPlayerOverlays: true,
+        blockStoryboards: true,
         blockTelemetry: true,
         optimizeThumbnails: true,
         optimizeAvatars: true,
         useSystemFont: true,
         codecMode: 'h264',
-        disable60fps: true
+        disable60fps: true,
+        turboLogo: true
       }
     }
   };
@@ -68,12 +83,17 @@
 
   const FEATURE_KEYS = [
     'disable60fps',
+    'stopChannelTrailers',
+    'cleanPlayerOverlays',
     'blockTelemetry',
     'optimizeThumbnails',
     'optimizeAvatars',
     'useSystemFont',
+    'blockStoryboards',
+    'autoCollapseLiveChat',
     'optimizeRendering',
     'trimLongSessionMemory',
+    'turboLogo',
     'disableAmbientMode',
     'disableHoverPreviews',
     'disableAnimations',

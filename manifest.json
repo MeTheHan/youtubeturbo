@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Turbo",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "description": "Make YouTube noticeably faster: block background telemetry, stop hidden 60fps ambient canvases, shrink thumbnails/avatars, optimize GPU layers & codecs.",
   "permissions": [
     "storage",
@@ -27,6 +27,14 @@
       "128": "icons/icon128.png"
     }
   },
+  "commands": {
+    "toggle-turbo": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Toggle YouTube Turbo ON / OFF"
+    }
+  },
   "background": {
     "service_worker": "background.js"
   },
@@ -46,6 +54,11 @@
         "id": "font_rules",
         "enabled": false,
         "path": "rules_fonts.json"
+      },
+      {
+        "id": "storyboard_rules",
+        "enabled": false,
+        "path": "rules_storyboards.json"
       }
     ]
   },

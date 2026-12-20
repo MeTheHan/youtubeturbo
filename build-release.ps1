@@ -24,6 +24,7 @@ $includeFiles = @(
   "rules_telemetry.json",
   "rules_previews.json",
   "rules_fonts.json",
+  "rules_storyboards.json",
   "icons",
   "LICENSE",
   "README.md"
